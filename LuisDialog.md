@@ -13,6 +13,8 @@ Normally, calling NLPs is through a REST API. That means you would need to write
 
 This pre-built dialog implements the same interface,  `IDialog`, as other custom dialogs you would make and hence can work as a building block for conversation just like any other dialog.
 
+To make your own LuisDialog, you can simply extend the LuisDialog class.
+
 ## Minimizing calls
 Most NLPs cost money to call past the free tier. As a result, sometimes you might not want to send every single message to LUIS. We can use regex to detect common sentences like greetings (E.g. "hello", "hi") instead of sending all of it to LUIS and incur calls on the API.
 
