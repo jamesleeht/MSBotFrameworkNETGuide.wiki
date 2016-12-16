@@ -6,7 +6,7 @@ There are many NLP platforms available, but the one that has already been integr
 ### Intents and Entities
 LUIS allows us to detect what the user wants based on the sentence they send, which is often known as an "intent". Sometimes we want to parse the actionable information within the sentence, which is often known as "entities". We can then execute logic or send back messages depending on the intent and entities in the sentence.
 
-For example, let's say a user says "What's the weather in `Paris` on `Thursday`?". Using LUIS, we can tell that the intent is to "GetWeather" while the entities are location ["Paris"] and date ["Thursday"]. This allows the program to know that the user wants to find the weather at the location and date specified, before calling a REST API to retrieve the weather.
+For example, let's say a user says "What's the weather in `Paris` on `Thursday`?". Using LUIS, we can tell that the intent is to "GetWeather" while the entities are location ("Paris") and date ("Thursday"). This allows the program to know that the user wants to find the weather at the location and date specified, before calling a REST API to retrieve the weather.
 
 ## LuisDialog
 Normally, calling NLPs is through a REST API. That means you would need to write code to make requests and handle responses, as well as the serialization and deserialization of JSON. The benefit of using LUIS is that this has already been done for you and abstracted into a `LuisDialog`.
