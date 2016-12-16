@@ -3,7 +3,7 @@ Bots often do not just take binary inputs. Users rarely type in the exact way yo
 
 There are many NLP platforms available, but the one that has already been integrated and baked into the Bot Framework is [LUIS.AI](https://luis.ai) from Microsoft. Essentially, LUIS is a platform-as-a-service (PaaS) that allows you to make simple REST calls to understand natural language. At a low level, it is a bunch of AI algorithms and machine learning.
 
-You can learn how to use LUIS on the site's documentation
+LUIS is simple to use and train. You can learn how to train LUIS using this official [site](https://www.luis.ai/Help).
 
 ### Intents and Entities
 LUIS allows us to detect what the user wants based on the sentence they send, which is often known as an "intent". Sometimes we want to parse the actionable information within the sentence, which is often known as "entities". We can then execute logic or send back messages depending on the intent and entities in the sentence.
