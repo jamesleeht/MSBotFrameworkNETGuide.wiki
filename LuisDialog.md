@@ -19,26 +19,62 @@ Let's look at a simple `LuisDialog`.
 ```cs
 [LuisModel("Enter LUIS ID here", "Enter LUIS key here")]
 [Serializable]
-public class SimpleLuisDialog : LuisDialog<Object>
+public class MainLuisDialog : LuisDialog<Object>
 {
 	[LuisIntent("")]
 	public async Task None(IDialogContext context, LuisResult result)
 	{
-		await context.PostAsync("Sorry, I can't understand what you're saying");
+		await context.PostAsync("I can't understand your message at the moment, sorry!");
 		context.Wait(MessageReceived);
 	}
 
 	[LuisIntent("Greeting")]
 	public async Task Greeting(IDialogContext context, LuisResult result)
 	{
-		await context.PostAsync("Hi! I'm a bot.");
+		//Make message activity to send back
+		var msg = context.MakeMessage();
+
+		//Add image
+		msg.Attachments = new List<Attachment>()
+		{
+			new Attachment()
+			{
+				ContentUrl = "http://jamesleeht.com/botsmiley.jpg",
+				ContentType = "image/jpg",
+				Name = "botsmiley.jpg"
+			}
+		};
+
+		//Send message
+		await context.PostAsync(msg);
+		await context.PostAsync("Hi! I'm Weather Bot. I can tell you the weather.");
+
 		context.Wait(MessageReceived);
 	}
 
 	[LuisIntent("GetWeather")]
 	public async Task GetWeather(IDialogContext context, LuisResult result)
 	{
-		await context.PostAsync("I can see that you want the weather.");
+		//Find location entity
+		EntityRecommendation locationEntity;
+		bool locationEntityFound = result.TryFindEntity("location", out locationEntity);
+
+		//Validate
+		if (!locationEntityFound)
+		{
+			await context.PostAsync("No location found.");
+		}
+		else
+		{
+			await context.PostAsync($"Getting the weather in {locationEntity.Entity}.");
+
+			//Call weather API to get the weather
+			WeatherResult result = await WeatherApi.GetWeatherAsync(locationEntity.Entity);
+
+			//Send weather
+			await context.PostAsync($"Condition: {result.Condition} Temperature: {result.Temperature}");
+		}
+
 		context.Wait(MessageReceived);
 	}
 }
@@ -64,12 +100,27 @@ The second is a simple method which triggers on a "Greeting" intent
 [LuisIntent("Greeting")]
 public async Task Greeting(IDialogContext context, LuisResult result)
 {
-	await context.PostAsync("Hi! I'm a bot.");
+	//Make message activity to send back
+	var msg = context.MakeMessage();
+
+	//Add image
+	msg.Attachments = new List<Attachment>()
+	{
+		new Attachment()
+		{
+			ContentUrl = "http://jamesleeht.com/botsmiley.jpg",
+			ContentType = "image/jpg",
+			Name = "botsmiley.jpg"
+		}
+	};
+
+	//Send message
+	await context.PostAsync(msg);
+	await context.PostAsync("Hi! I'm Weather Bot. I can tell you the weather.");
+
 	context.Wait(MessageReceived);
 }
 ```
-
-
 
 ## Minimizing calls
 Most NLPs cost money to call past the free tier. As a result, sometimes you might not want to send every single message to LUIS. We can use regex to detect common sentences like greetings (E.g. "hello", "hi") instead of sending all of it to LUIS and incur calls on the API.
