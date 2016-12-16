@@ -17,7 +17,7 @@ This pre-built dialog implements the same interface,  `IDialog`, as other custom
 
 To make your own `LuisDialog`, you can simply extend the `LuisDialog` class.
 
-Let's look at a simple `LuisDialog`.
+Let's look at an example of a `LuisDialog`.
 ```cs
 [LuisModel("Enter LUIS ID here", "Enter LUIS key here")]
 [Serializable]
@@ -124,7 +124,35 @@ public async Task Greeting(IDialogContext context, LuisResult result)
 }
 ```
 
-The third is a
+The third part is a method which triggers on a "GetWeather" intent. In this method, I show how you can extract the entities from the message. After getting the location entity, we can then retrieve the weather from an API and give it back to the user.
+```cs
+[LuisIntent("GetWeather")]
+public async Task GetWeather(IDialogContext context, LuisResult result)
+{
+	//Find location entity
+	EntityRecommendation locationEntity;
+	bool locationEntityFound = result.TryFindEntity("location", out locationEntity);
+
+	//Validate
+	if (!locationEntityFound)
+	{
+		await context.PostAsync("No location found.");
+	}
+	else
+	{
+		await context.PostAsync($"Getting the weather in {locationEntity.Entity}.");
+
+		//Call weather API to get the weather
+		WeatherResult result = await WeatherApi.GetWeatherAsync(locationEntity.Entity);
+
+		//Send weather
+		await context.PostAsync($"Condition: {result.Condition} Temperature: {result.Temperature}");
+	}
+
+	context.Wait(MessageReceived);
+}
+```
+
 
 ## Minimizing calls
 Most NLPs cost money to call past the free tier. As a result, sometimes you might not want to send every single message to LUIS. We can use regex to detect common sentences like greetings (E.g. "hello", "hi") instead of sending all of it to LUIS and incur calls on the API.
