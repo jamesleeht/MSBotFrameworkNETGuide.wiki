@@ -3,6 +3,8 @@ Bots often do not just take binary inputs. Users rarely type in the exact way yo
 
 There are many NLP platforms available, but the one that has already been integrated and baked into the Bot Framework is [LUIS.AI](https://luis.ai) from Microsoft. Essentially, LUIS is a platform-as-a-service (PaaS) that allows you to make simple REST calls to understand natural language. At a low level, it is a bunch of AI algorithms and machine learning.
 
+You can learn how to use LUIS on the site's documentation
+
 ### Intents and Entities
 LUIS allows us to detect what the user wants based on the sentence they send, which is often known as an "intent". Sometimes we want to parse the actionable information within the sentence, which is often known as "entities". We can then execute logic or send back messages depending on the intent and entities in the sentence.
 
@@ -95,7 +97,7 @@ public async Task None(IDialogContext context, LuisResult result)
 }
 ```
 
-The second is a simple method which triggers on a "Greeting" intent. We can also add an image to the message and send it.
+The second part is a simple method which triggers on a "Greeting" intent. We can also add an image to the message and send it.
 ```cs
 [LuisIntent("Greeting")]
 public async Task Greeting(IDialogContext context, LuisResult result)
@@ -121,6 +123,8 @@ public async Task Greeting(IDialogContext context, LuisResult result)
 	context.Wait(MessageReceived);
 }
 ```
+
+The third is a
 
 ## Minimizing calls
 Most NLPs cost money to call past the free tier. As a result, sometimes you might not want to send every single message to LUIS. We can use regex to detect common sentences like greetings (E.g. "hello", "hi") instead of sending all of it to LUIS and incur calls on the API.
