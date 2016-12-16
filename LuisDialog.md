@@ -95,7 +95,7 @@ public async Task None(IDialogContext context, LuisResult result)
 }
 ```
 
-The second is a simple method which triggers on a "Greeting" intent
+The second is a simple method which triggers on a "Greeting" intent. We can also add an image to the message and send it.
 ```cs
 [LuisIntent("Greeting")]
 public async Task Greeting(IDialogContext context, LuisResult result)
