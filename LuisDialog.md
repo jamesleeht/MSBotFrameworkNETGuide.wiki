@@ -66,7 +66,7 @@ public async Task Greeting(IDialogContext context, LuisResult result)
 {
 	await context.PostAsync("Hi! I'm a bot.");
 	context.Wait(MessageReceived);
-}# 
+}
 ```
 
 
