@@ -2,7 +2,7 @@
 ## Rich Content
 In conversations with users, conversation does not need to be limited to text. Bots are able to send and receive attachments, including images and multiple types of cards.
 
-Attachments are not sent and received as a special objects. Instead, they are an enumerable ``List<Attachment>`` of ``Attachment`` objects accessible by the ``Attachments`` property of the ``Activity`` object. This means that the same ``Activity`` class we talked about previously can be used the same way, the only difference being that the ``Attachments`` property gets initialized. We can see an example of this later.
+Attachments are not sent by themselves. Instead, they are a ``List<Attachment>`` of ``Attachment`` objects in the ``Attachments`` property of an ``Activity`` object. This means that the same ``Activity`` class we talked about previously can be used the same way, the only difference being that the ``Attachments`` property gets initialized. We can see an example of this later.
 
 Note that not every type of attachment is supported on every channel (the common culprit being cards), so it is recommended to check channel compatibility and implement fallbacks.
 
